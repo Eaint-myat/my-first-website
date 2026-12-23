@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Workshops | Bean Boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Bean Boutique Coffee Shop</h1>
+        <p>Discover coffee, learn new skills, and meet fellow coffee lovers.</p>
+
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="coffee.html">Coffee Selection</a> |
+            <a href="equipment.html">Brewing Equipment</a> |
+            <a href="cart.html">Shopping Cart</a> |
+            <a href="events.html" class="active">Events & Workshops</a> |
+            <a href="offers.html">Offers & Subscriptions</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Events & Coffee Workshops</h2>
+            <p>
+                Join our coffee events and workshops to explore different
+                brewing techniques, improve your coffee-making skills,
+                and discover new flavours.
+            </p>
+        </section>
+
+        <section>
+            <h2>Upcoming Events</h2>
+
+            <article>
+                <h3>Latte Art Workshop</h3>
+                <p><strong>Date:</strong> 15 November 2026</p>
+                <p>
+                    Learn how to create beautiful latte art designs
+                    with guidance from our coffee team.
+                </p>
+                <p><strong>Duration:</strong> 2 hours</p>
+            </article>
+
+            <article>
+                <h3>Coffee Brewing Class</h3>
+                <p><strong>Date:</strong> 22 November 2026</p>
+                <p>
+                    Discover how to brew delicious coffee using a
+                    French press and pour-over techniques.
+                </p>
+                <p><strong>Duration:</strong> 90 minutes</p>
+            </article>
+
+            <article>
+                <h3>Coffee Tasting Experience</h3>
+                <p><strong>Date:</strong> 29 November 2026</p>
+                <p>
+                    Taste different coffee beans and learn about
+                    their aromas, flavours, and origins.
+                </p>
+                <p><strong>Duration:</strong> 1 hour</p>
+            </article>
+        </section>
+
+        <section>
+            <h2>Register for a Workshop</h2>
+            <p>Complete the form below to register your interest.</p>
+
+            <form id="registrationForm" class="registration-form">
+
+                <label for="firstName">First Name:</label><br>
+                <input type="text" id="firstName" name="First Name"
+                       required><br><br>
+
+                <label for="lastName">Last Name:</label><br>
+                <input type="text" id="lastName" name="Last Name"
+                       required><br><br>
+
+                <label for="email">Email Address:</label><br>
+                <input type="email" id="email" name="Email"
+                       required><br><br>
+
+                <label for="workshop">Choose a Workshop:</label><br>
+                <select id="workshop" name="Workshop" required>
+                    <option value="">-- Select a workshop --</option>
+                    <option value="Latte Art Workshop">
+                        Latte Art Workshop
+                    </option>
+                    <option value="Coffee Brewing Class">
+                        Coffee Brewing Class
+                    </option>
+                    <option value="Coffee Tasting Experience">
+                        Coffee Tasting Experience
+                    </option>
+                </select><br><br>
+
+                <button type="submit">Register Now</button>
+                <button type="reset">Clear Form</button>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bean Boutique Coffee Shop. All rights reserved.</p>
+    </footer>
+
+    <script>
+(function () {
+    emailjs.init({
+        publicKey: "OODgECmAwpHP_hXQf"
+    });
+})();
+
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const templateParams = {
+        first_name: form.elements["firstName"].value,
+        last_name: form.elements["lastName"].value,
+        email: form.elements["email"].value,
+        workshop: form.elements["workshop"].value
+    };
+
+    emailjs.send(
+        "service_htlqcz4",
+        "template_9694bm3",
+        templateParams
+    )
+    .then(function () {
+        alert("Thank you for registering! Your registration was successful.");
+        form.reset();
+    })
+    .catch(function (error) {
+        console.error("Email sending failed:", error);
+        alert("Sorry, your registration email could not be sent. Please try again.");
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Brewing Equipment | Bean Boutique</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+ <a href="cart.html" class="cart-link">View Shopping Cart</a>
+
+
+    <header>
+        <h1>Bean Boutique Coffee Shop</h1>
+        <p>Everything You Need for Perfect Coffee</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="coffee.html">Coffee Selection</a>
+        <a href="equipment.html" class="active">Brewing Equipment</a>
+        <a href="cart.html">Shopping Cart</a>
+        <a href="events.html">Events & Workshops</a>
+        <a href="offers.html">Special Offers</a>
+    </nav>
+
+    <main>
+
+        <section>
+            <h2>Our Brewing Equipment</h2>
+
+            <p>
+                Discover quality coffee-making equipment
+                for your home or coffee shop.
+            </p>
+        </section>
+
+        <section>
+            <h2>Our Equipment Collection</h2>
+            <div class="equipment-grid">
+
+            <article>
+                <h3>Espresso Machine</h3>
+
+                <img
+                    src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=600&q=80"
+                    alt="Coffee brewing equipment"
+                    width="300">
+
+                <p>
+                    Prepare rich espresso with a smooth
+                    crema and balanced flavour.
+                </p>
+
+                <p><strong>Usage tip:</strong>
+                    Use freshly ground coffee for better flavour.
+                </p>
+
+                <p><strong>Price:</strong> $120</p>
+                <button type="button" onclick="addToCart('Espresso Machine', 120)">
+    Add to Cart
+</button>
+            </article>
+
+            <article>
+                <h3>French Press</h3>
+
+                <img src="https://assets.wfcdn.com/im/14760955/compr-r85/1238/12381529/Bodum%2BChambord%2BFrench%2BPress%2BCoffee%2BMaker%2Bwith%2BBorosilicate%2BGlass%2BBeaker.jpg"
+     alt="Bodum glass French Press"
+     class="equipment-image">
+
+                <p>
+                    A simple brewing tool that produces
+                    full-bodied coffee.
+                </p>
+
+                <p><strong>How to Use:</strong> Add ground coffee and hot water. 
+Wait for 4 minutes, then slowly press the filter down.</p>
+
+<p><strong>Price:</strong> $25</p>
+<button type="button" onclick="addToCart('French Press', 25)">
+    Add to Cart
+</button>
+            </article>
+
+            <article>
+                <h3>Coffee Grinder</h3>
+
+                <img src="https://gaggia-arabia.com/cdn/shop/files/1_179f2ee8-62c3-4963-b8be-96c93ea8bd85.png?v=1738648653"
+     alt="Gaggia coffee grinder"
+     class="equipment-image">
+
+                <p>
+                    Grind coffee beans before brewing
+                    to enjoy their fresh aroma.
+                </p>
+<p><strong>How to Use:</strong> Add coffee beans to the grinder 
+and grind them to your preferred consistency.</p>
+
+<p><strong>Price:</strong> $40</p>
+<button type="button" onclick="addToCart('Coffee Grinder', 40)">
+    Add to Cart
+</button>
+            </article>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bean Boutique Coffee Shop</p>
+    </footer>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " has been added to your shopping cart!");
+}
+</script>
+</body>
+</html>

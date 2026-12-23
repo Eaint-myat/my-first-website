@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coffee Selection | Bean Boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+>
+</head>
+
+<body>
+
+    <header>
+        <h1>Our Coffee Selection</h1>
+        <p>Find Your Perfect Cup</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="coffee.html" class="active">Coffee Selection</a>
+        <a href="equipment.html">Brewing Equipment</a>
+        <a href="cart.html">Shopping Cart</a>
+        <a href="events.html">Events & Workshops</a>
+        <a href="offers.html">Special Offers</a>
+    </nav>
+
+    <main>
+
+        <section>
+            <h2>Discover Our Coffee Blends</h2>
+
+            <p>
+                Explore our selection of coffee blends
+                and single-origin coffees.
+            </p>
+        </section>
+       
+    <h2>Search Our Coffee</h2>
+    <label for="coffeeSearch">Search for coffee:</label>
+    <input type="text" id="coffeeSearch"
+           placeholder="Type a coffee name...">
+    <p id="noResults" hidden>
+        No coffee found. Please try again.
+    </p>
+        <div class="coffee-grid">
+
+            <article>
+                <h3>Espresso Blend</h3>
+
+                <a href="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200"
+   data-lightbox="coffee-gallery"
+   data-title="Espresso Blend">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600"
+         alt="Espresso Blend coffee"
+         class="coffee-image">
+</a>
+                <p>Flavour: Rich chocolate and caramel.</p>
+                <p>Recommended brewing: Espresso machine.</p>
+                <p>Price: $12</p>
+
+                <button type="button" onclick="addToCart('Espresso Blend', 12)">
+    Add to Cart
+</button>
+
+            </article>
+
+            <article>
+                <h3>Arabica Coffee</h3>
+                <a href="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=1200"
+   data-lightbox="coffee-gallery"
+   data-title="Arabica Coffee">
+    <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=600"
+         alt="Arabica Coffee"
+         class="coffee-image">
+</a>
+
+                <p>Flavour: Smooth with delicate floral notes.</p>
+                <p>Recommended brewing: Pour-over.</p>
+                <p>Price: $15</p>
+
+                <button type="button" onclick="addToCart('Arabica Coffee', 15)">
+    Add to Cart
+</button>
+            </article>
+
+            <article>
+                <h3>Mocha Blend</h3>
+                <a href="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=1200"
+   data-lightbox="coffee-gallery"
+   data-title="Mocha Blend">
+    <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600"
+         alt="Mocha Blend"
+         class="coffee-image">
+</a>
+
+                <p>Flavour: Chocolate with a balanced coffee aroma.</p>
+                <p>Recommended brewing: French press.</p>
+                <p>Price: $14</p>
+
+                <button type="button" onclick="addToCart('Mocha Blend', 14)">
+    Add to Cart
+</button>
+            </article>
+
+        </div>    
+            <section class="coffee-gallery">
+    <h2>Our Coffee Gallery</h2>
+    <section class="coffee-carousel">
+    <h2>Explore Our Coffee</h2>
+
+    <div class="swiper coffeeSwiper">
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+                <img
+                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600"
+                    alt="Espresso coffee"
+                >
+            </div>
+
+            <div class="swiper-slide">
+                <img
+                    src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=600"
+                    alt="Arabica coffee"
+                >
+            </div>
+
+            <div class="swiper-slide">
+                <img
+                    src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600"
+                    alt="Mocha coffee"
+                >
+            </div>
+
+        </div>
+
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+
+    <div class="gallery-container">
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600"
+                alt="Freshly brewed coffee"
+            >
+            <figcaption>Freshly Brewed Coffee</figcaption>
+        </figure>
+
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=600"
+                alt="Coffee beans"
+            >
+            <figcaption>Premium Coffee Beans</figcaption>
+        </figure>
+    </div>
+</section>
+
+    </main>
+
+    <footer>
+
+        <p>&copy; 2026 Bean Boutique Coffee Shop</p>
+    </footer>
+
+    <script>
+    const searchInput = document.getElementById("coffeeSearch");
+    const noResults = document.getElementById("noResults");
+
+    const coffeeProducts = document.querySelectorAll("main article");
+
+    searchInput.addEventListener("input", function () {
+        const searchText = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        coffeeProducts.forEach(function (product) {
+            const productName = product.querySelector("h3");
+
+            if (productName) {
+                const matches = productName.textContent
+                    .toLowerCase()
+                    .includes(searchText);
+
+                if (matches) {
+    product.hidden = false;
+    product.classList.remove("hide");
+    product.classList.add("show");
+} else {
+    product.classList.remove("show");
+    product.classList.add("hide");
+
+    setTimeout(function () {
+        product.hidden = true;
+    }, 400);
+}
+
+                if (matches) {
+                    visibleCount++;
+                }
+            }
+        });
+
+        noResults.hidden = visibleCount > 0;
+    });
+</script>
+
+<script>
+    function addToCart(name, price) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        cart.push({
+            name: name,
+            price: price
+        });
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " has been added to your cart!");
+    }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js">
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+    const coffeeSwiper = new Swiper(".coffeeSwiper", {
+        loop: true,
+        slidesPerView: 1,
+        spaceBetween: 20,
+
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev"
+        },
+
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true
+        },
+
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false
+        }
+    });
+</script>
+</body>
+</html>
